@@ -8,6 +8,7 @@ import { getProvider } from "../src/utils/provider.js";
 import { AnthropicProvider } from "../src/providers/anthropic.js";
 import { OpenAIProvider } from "../src/providers/openai.js";
 import { OllamaProvider } from "../src/providers/ollama.js";
+import { GeminiProvider } from "../src/providers/gemini.js";
 
 describe("getProvider", () => {
   afterEach(() => {
@@ -39,9 +40,15 @@ describe("getProvider", () => {
     expect(provider).toBeInstanceOf(OllamaProvider);
   });
 
-  it("throws for unknown provider", () => {
+  it("returns GeminiProvider configured for Gemini when LLMWIKI_PROVIDER=gemini", () => {
     process.env.LLMWIKI_PROVIDER = "gemini";
-    expect(() => getProvider()).toThrow('Unknown provider "gemini"');
+    const provider = getProvider();
+    expect(provider).toBeInstanceOf(GeminiProvider);
+  });
+
+  it("throws for unknown provider", () => {
+    process.env.LLMWIKI_PROVIDER = "fake-provider";
+    expect(() => getProvider()).toThrow('Unknown provider "fake-provider"');
   });
 
   it("respects LLMWIKI_MODEL override", () => {

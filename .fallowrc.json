@@ -1,5 +1,8 @@
 {
   "$schema": "https://fallow.tools/schema.json",
+  "ignorePatterns": [
+    "web/**"
+  ],
   "overrides": [
     {
       "files": ["src/providers/*.ts"],

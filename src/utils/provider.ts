@@ -10,6 +10,7 @@ import { DEFAULT_PROVIDER, PROVIDER_MODELS, OLLAMA_DEFAULT_HOST } from "./consta
 import { AnthropicProvider } from "../providers/anthropic.js";
 import { OpenAIProvider } from "../providers/openai.js";
 import { OllamaProvider } from "../providers/ollama.js";
+import { GeminiProvider } from "../providers/gemini.js";
 
 /** A single message in an LLM conversation. */
 export interface LLMMessage {
@@ -41,7 +42,7 @@ export interface LLMProvider {
   ): Promise<string>;
 }
 
-const SUPPORTED_PROVIDERS: ReadonlySet<string> = new Set(["anthropic", "openai", "ollama"]);
+const SUPPORTED_PROVIDERS: ReadonlySet<string> = new Set(["anthropic", "openai", "ollama", "gemini"]);
 
 /**
  * Factory that returns the appropriate LLMProvider based on env vars.
@@ -71,6 +72,8 @@ export function getProvider(): LLMProvider {
         model,
         process.env.OLLAMA_HOST ?? OLLAMA_DEFAULT_HOST,
       );
+    case "gemini":
+      return new GeminiProvider(model, process.env.GEMINI_API_KEY);
     default:
       throw new Error(`Unhandled provider: ${providerName}`);
   }
