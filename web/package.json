@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "cd .. && npm install && npm run build",
     "dev": "next dev",
-    "build": "cd .. && npm install && npm run build && cd web && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
